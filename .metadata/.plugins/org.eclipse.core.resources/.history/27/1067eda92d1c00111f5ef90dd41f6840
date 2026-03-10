@@ -1,0 +1,25 @@
+package com.klef.fsad.exam;
+
+import jakarta.persistence.*;
+
+@Entity
+public class Service {
+
+@Id
+@GeneratedValue(strategy = GenerationType.IDENTITY)
+private int id;
+
+private String name;
+private String date;
+private String status;
+public void setName(String string) {
+	
+}
+public void setDate(String string) {
+	
+}
+public void setStatus(String string) {
+	
+}
+
+}

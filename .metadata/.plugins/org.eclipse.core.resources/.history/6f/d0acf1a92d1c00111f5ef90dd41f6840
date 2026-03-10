@@ -1,0 +1,28 @@
+package com.klef.fsad.exam;
+
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
+public class ClientDemo {
+
+public static void main(String[] args) {
+
+SessionFactory sf = new Configuration()
+.addAnnotatedClass(Service.class)
+.buildSessionFactory();
+
+Session s = sf.openSession();
+s.beginTransaction();
+
+Service ser = new Service();
+ser.setName("Repair");
+ser.setDate("10-03-2026");
+ser.setStatus("Pending");
+
+s.persist(ser);
+
+s.getTransaction().commit();
+s.close();
+}
+}
